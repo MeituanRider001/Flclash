@@ -4,7 +4,7 @@
  * 源仓库：https://github.com/AIsouler/MyClash
  * 脚本链接：https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/concordScript.js
  * 兼容说明：已按 Concord 兼容性文档移除不支持的参数（path-in-bundle、external-ui、tun.auto-redirect、external-controller）
- * 本地增补：Streaming / Instagram / Speedtest 分流组，以及 DOMAIN-SUFFIX,nano.cr18.eu.org 规则（对齐自 MihomoScript.js）
+ * 本地增补：Streaming / Instagram / Speedtest 分流组、Netflix 并入 Streaming、DOMAIN-SUFFIX,nano.cr18.eu.org 规则（对齐自 MihomoScript.js）
  * 友情推荐，非常好用、省电且内存占用低的代理软件：https://github.com/appshubcc/Bettbox
  */
 
@@ -647,25 +647,6 @@ const serviceConfigs = [
     rules: ['RULE-SET,line,Line'],
   },
   {
-    name: 'Netflix',
-    baseOption: selectBaseOption,
-    providers: {
-      netflix: {
-        ...ruleProviderCommonDomain,
-        url: `${ruleSetBaseUrl}geosite/netflix.mrs`,
-        path: './ruleset/netflix.mrs',
-      },
-      netflix_ip: {
-        ...ruleProviderCommonIpcidr,
-        url: `${ruleSetBaseUrl}geoip/netflix.mrs`,
-        path: './ruleset/netflix_ip.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Netflix.svg`,
-    rules: ['RULE-SET,netflix,Netflix'],
-    ipRules: ['RULE-SET,netflix_ip,Netflix'],
-  },
-  {
     name: 'Emby',
     baseOption: selectBaseOption,
     direct: true,
@@ -811,6 +792,16 @@ const serviceConfigs = [
         url: `${ruleSetBaseUrl}geosite/primevideo.mrs`,
         path: './ruleset/primevideo.mrs',
       },
+      netflix: {
+        ...ruleProviderCommonDomain,
+        url: `${ruleSetBaseUrl}geosite/netflix.mrs`,
+        path: './ruleset/netflix.mrs',
+      },
+      netflix_ip: {
+        ...ruleProviderCommonIpcidr,
+        url: `${ruleSetBaseUrl}geoip/netflix.mrs`,
+        path: './ruleset/netflix_ip.mrs',
+      },
     },
     icon: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/ForeignMedia.png',
     rules: [
@@ -818,7 +809,9 @@ const serviceConfigs = [
       'RULE-SET,disney,Streaming',
       'RULE-SET,hbo,Streaming',
       'RULE-SET,primevideo,Streaming',
+      'RULE-SET,netflix,Streaming',
     ],
+    ipRules: ['RULE-SET,netflix_ip,Streaming'],
   },
   {
     name: 'Instagram',
