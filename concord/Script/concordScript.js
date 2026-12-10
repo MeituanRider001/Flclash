@@ -934,6 +934,9 @@ function getIpVersionPreference() {
 /**
  * 过滤并标准化节点：剔除内置/信息节点、按配置过滤、去重、修复 dialer-proxy 引用，空列表时抛错
  */
+// provider 模式：节点由 proxy-providers 提供，脚本侧无节点名
+let providerMode = false;
+
 function filterAndNormalizeProxies(config) {
   regionMatchCache.clear();
 
@@ -985,7 +988,13 @@ function filterAndNormalizeProxies(config) {
   const filteredProxies = normalizedProxies.map((proxy) => fixDialerProxy(proxy, renameMap, normalizedProxyNames));
 
   if (!filteredProxies.length) {
-    throw new Error('配置文件中未找到任何代理节点，请使用机场提供的配置文件进行覆写');
+    const providers = config['proxy-providers'];
+    const hasProviders =
+      providers && typeof providers === 'object' && Object.keys(providers).length > 0;
+    if (!hasProviders) {
+      throw new Error('配置文件中未找到任何代理节点，请使用机场提供的配置文件进行覆写');
+    }
+    providerMode = true;
   }
 
   const ipVersionPreference = getIpVersionPreference();
@@ -1043,6 +1052,51 @@ function buildRegionGroups(filteredProxies, customProxies) {
   const generateHomeGroupEnabled = ruleOptionsEnable.生成家宽节点组;
 
   const isRegionGroupEnabled = (region) => ruleOptionsEnable[region.name] !== false;
+
+  // provider 模式：无法枚举节点名，改用 include-all + 正则过滤，由内核运行时填充
+  if (providerMode) {
+    const hideManual = ruleOptionsEnable.隐藏地区手动选择组;
+    const enabledRegions = regionDefinitions.filter(isRegionGroupEnabled);
+    const groups = [];
+
+    for (const region of enabledRegions) {
+      const filter = `(?i)${region.regex.source}`;
+      if (ruleOptionsEnable.生成地区自动选择组) {
+        const autoName = `${region.name}-自动选择`;
+        groups.push({
+          ...selectBaseOption,
+          name: region.name,
+          'include-all': true,
+          filter,
+          hidden: hideManual,
+          icon: region.icon,
+          proxies: [autoName],
+        });
+        groups.push({ ...urlTestBaseOption, name: autoName, 'include-all': true, filter });
+      } else {
+        groups.push({
+          ...selectBaseOption,
+          name: region.name,
+          'include-all': true,
+          filter,
+          hidden: hideManual,
+          icon: region.icon,
+        });
+      }
+    }
+
+    const union = enabledRegions.map((r) => r.regex.source).join('|');
+    groups.push({
+      ...selectBaseOption,
+      name: 'Other',
+      'include-all': true,
+      'exclude-filter': `(?i)(${union})`,
+      hidden: hideManual,
+      icon: `${iconBaseUrl}WorldMap.svg`,
+    });
+
+    return groups;
+  }
 
   const regionGroups = Object.fromEntries(allRegionDefinitions.map(({ name }) => [name, []]));
   const otherProxies = [];
@@ -1232,7 +1286,9 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
     functionalIpRules.push(...(svc.ipRules || []));
     Object.assign(finalRuleProviders, svc.providers || {});
 
-    const groupProxies = svc.includeAll
+    const groupProxies = svc.includeAll && providerMode
+      ? undefined
+      : svc.includeAll
       ? [...allProxiesNames]
       : svc.reject
         ? ['REJECT', 'REJECT-DROP', 'PASS']
@@ -1251,7 +1307,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
       ...svc.baseOption,
       name: svc.name,
       ...(svc.icon && { icon: svc.icon }),
-      proxies: groupProxies,
+      ...(groupProxies === undefined ? { 'include-all': true } : { proxies: groupProxies }),
       ...(selected !== undefined && { 'default-selected': selected }),
     });
   }
@@ -2262,6 +2318,7 @@ function main(config) {
   };
 
   newConfig['proxies'] = [...mappedProxies, ...customProxies, ...directProxies];
+  if (providerMode) newConfig['proxy-providers'] = config['proxy-providers'];
   newConfig['proxy-groups'] = [
     ...functionalGroups,
     ...(customGroup ? [customGroup] : []),
