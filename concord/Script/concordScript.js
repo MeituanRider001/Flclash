@@ -4,6 +4,7 @@
  * 源仓库：https://github.com/AIsouler/MyClash
  * 脚本链接：https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/concordScript.js
  * 兼容说明：已按 Concord 兼容性文档移除不支持的参数（path-in-bundle、external-ui、tun.auto-redirect、external-controller）
+ * 本地增补：Streaming / Instagram / Speedtest 分流组，以及 DOMAIN-SUFFIX,nano.cr18.eu.org 规则（对齐自 MihomoScript.js）
  * 友情推荐，非常好用、省电且内存占用低的代理软件：https://github.com/appshubcc/Bettbox
  */
 
@@ -47,6 +48,9 @@ const ruleOptionsEnable = {
   Patreon: true, // Patreon创作者赞助平台
   EHentai: true, // E-Hentai网站
   AdBlock: true, // 广告拦截
+  Streaming: true, // 流媒体合集（Bahamut/Disney/HBO/PrimeVideo）
+  Instagram: true, // Instagram
+  Speedtest: true, // 测速站点
 
   // 地区策略组
   香港: true, // 香港地区策略组
@@ -782,6 +786,67 @@ const serviceConfigs = [
     rules: ['RULE-SET,category-ads,AdBlock'],
   },
   ...regionServiceConfigs,
+  {
+    name: 'Streaming',
+    baseOption: selectBaseOption,
+    direct: true,
+    providers: {
+      bahamut: {
+        ...ruleProviderCommonDomain,
+        url: `${ruleSetBaseUrl}geosite/bahamut.mrs`,
+        path: './ruleset/bahamut.mrs',
+      },
+      disney: {
+        ...ruleProviderCommonDomain,
+        url: `${ruleSetBaseUrl}geosite/disney.mrs`,
+        path: './ruleset/disney.mrs',
+      },
+      hbo: {
+        ...ruleProviderCommonDomain,
+        url: `${ruleSetBaseUrl}geosite/hbo.mrs`,
+        path: './ruleset/hbo.mrs',
+      },
+      primevideo: {
+        ...ruleProviderCommonDomain,
+        url: `${ruleSetBaseUrl}geosite/primevideo.mrs`,
+        path: './ruleset/primevideo.mrs',
+      },
+    },
+    icon: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/ForeignMedia.png',
+    rules: [
+      'RULE-SET,bahamut,Streaming',
+      'RULE-SET,disney,Streaming',
+      'RULE-SET,hbo,Streaming',
+      'RULE-SET,primevideo,Streaming',
+    ],
+  },
+  {
+    name: 'Instagram',
+    baseOption: selectBaseOption,
+    providers: {
+      instagram: {
+        ...ruleProviderCommonDomain,
+        url: `${ruleSetBaseUrl}geosite/instagram.mrs`,
+        path: './ruleset/instagram.mrs',
+      },
+    },
+    icon: `${iconBaseUrl}Instagram.svg`,
+    rules: ['RULE-SET,instagram,Instagram'],
+  },
+  {
+    name: 'Speedtest',
+    baseOption: selectBaseOption,
+    direct: true,
+    providers: {
+      speedtest: {
+        ...ruleProviderCommonDomain,
+        url: `${ruleSetBaseUrl}geosite/speedtest.mrs`,
+        path: './ruleset/speedtest.mrs',
+      },
+    },
+    icon: `${iconBaseUrl}Speedtest.svg`,
+    rules: ['RULE-SET,speedtest,Speedtest'],
+  },
 ];
 
 /**
@@ -2163,6 +2228,13 @@ function main(config) {
     ...prefixRules,
     ...(ruleOptionsEnable.屏蔽代理QUIC流量 ? blockForeignQuic : []),
     ...functionalRules,
+    `DOMAIN-SUFFIX,nano.cr18.eu.org,${
+      ruleOptionsEnable.极简国内外分流模式
+        ? '默认代理'
+        : generatedRegionGroups.some((g) => g.name === '新加坡')
+          ? '新加坡'
+          : '漏网之鱼'
+    }`,
     'RULE-SET,geolocation-!cn,默认代理',
     'RULE-SET,cn_ip,直连',
     'RULE-SET,private_ip,DIRECT',
