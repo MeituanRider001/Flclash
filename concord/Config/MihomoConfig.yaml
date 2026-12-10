@@ -25,6 +25,7 @@ allow-lan: true
 ipv6: true
 mode: rule
 log-level: info
+bind-address: '*'
 unified-delay: true
 tcp-concurrent: true
 keep-alive-interval: 60
@@ -34,19 +35,11 @@ profile:
   store-selected: true
   store-fake-ip: true
 
-geo-auto-update: true
-geo-update-interval: 24
-geox-url:
-  geosite: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat"
-  mmdb: "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb"
-  asn: "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb"
-
 # 国内外 DNS 定义
 chinaDNS: &chinaDNS ['223.5.5.5#DIRECT', '119.29.29.29#DIRECT']
-foreignDNS: &foreignDNS ['https://cloudflare-dns.com/dns-query#Manual', 'https://dns.google/dns-query#Manual']
+foreignDNS: &foreignDNS ['1.1.1.1#默认代理', 'https://dns.google/dns-query#默认代理']
 defaultDNS: &defaultDNS ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://1.12.12.12/dns-query#DIRECT']
-proxyServerDNS:
-  &proxyServerDNS ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT']
+proxyServerDNS: &proxyServerDNS ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT']
 
 dns:
   enable: true
@@ -57,19 +50,20 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/15
   fake-ip-range6: 2001:2::1/48
-  fake-ip-filter: ['geosite:private', 'geosite:cn']
+  fake-ip-filter: ['rule-set:private', 'rule-set:fakeip_filter', 'rule-set:cn', 'rule-set:googlefcm']
   default-nameserver: *defaultDNS
   proxy-server-nameserver: *proxyServerDNS
   nameserver: *foreignDNS
   nameserver-policy:
-    'geosite:private': 'system'
-    'geosite:cn': *chinaDNS
+    '*': 'system'
+    'rule-set:private': 'system'
+    'rule-set:douyin': ['180.184.1.1#DIRECT', '180.184.2.2#DIRECT']
+    'rule-set:cn': *chinaDNS
   direct-nameserver: *chinaDNS
   direct-nameserver-follow-policy: true
 
 hosts:
   'doh.pub': ['1.12.12.12', '120.53.53.53']
-  'cloudflare-dns.com': ['1.1.1.1', '1.0.0.1']
   'dns.google': ['8.8.8.8', '8.8.4.4']
 
   # 解决谷歌商店无法下载的问题
@@ -86,15 +80,16 @@ ntp:
   write-to-system: false
   server: 'ntp.aliyun.com'
   port: 123
-  interval: 60
+  interval: 360
 
 tun:
   enable: true
-  stack: mips
   auto-route: true
   strict-route: true
   auto-detect-interface: true
+  congestion-controller: bbr
   dns-hijack: ['any:53', 'tcp://any:53']
+
 
 # 锚点参数
 pg: &pg {type: select, proxies: [Manual, HK, SG, JP, US, TW, Other, HK-Auto, SG-Auto, JP-Auto, US-Auto, TW-Auto, DIRECT]}
