@@ -466,7 +466,7 @@ const serviceConfigs = [
         path: './ruleset/ai.mrs',
       },
     },
-    icon: `${iconBaseUrl}OpenAI.svg`,
+    icon: 'https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png',
     rules: [
       'RULE-SET,ai,AI',
       'DOMAIN,cdn.usefathom.com,AI',
@@ -601,7 +601,7 @@ const serviceConfigs = [
         path: './ruleset/twitter_ip.mrs',
       },
     },
-    icon: `${iconBaseUrl}Twitter.svg`,
+    icon: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/color/twitter.png',
     rules: ['RULE-SET,twitter,Twitter'],
     ipRules: ['RULE-SET,twitter_ip,Twitter'],
   },
@@ -661,7 +661,7 @@ const serviceConfigs = [
         path: './ruleset/emby.mrs',
       },
     },
-    icon: `${iconBaseUrl}Emby.svg`,
+    icon: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/color/emby.png',
     rules: ['RULE-SET,emby,Emby'],
   },
   {
@@ -1173,7 +1173,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
 
     const defaultGroup = {
       ...selectBaseOption,
-      name: '默认代理',
+      name: 'Manual',
       proxies: [...allProxiesNames, ...(autoSelectGroupEnabled ? ['自动选择'] : [])],
       icon: `${iconBaseUrl}Proxy.svg`,
     };
@@ -1197,7 +1197,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
       ...selectBaseOption,
       name: 'GLOBAL',
       proxies: [
-        '默认代理',
+        'Manual',
         ...customGroupNames,
         ...(chainGroup ? [chainGroup.name] : []),
         ...(autoSelectGroupEnabled ? [autoSelectGroup.name] : []),
@@ -1220,7 +1220,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
 
   functionalGroups.push({
     ...selectBaseOption,
-    name: '默认代理',
+    name: 'Manual',
     proxies: [...groupNamesOfSelect, ...baseGroupNames, ...customGroupNames],
     icon: `${iconBaseUrl}Proxy.svg`,
   });
@@ -1237,7 +1237,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
       : svc.reject
         ? ['REJECT', 'REJECT-DROP', 'PASS']
         : [
-            '默认代理',
+            'Manual',
             ...customGroupNames,
             ...baseGroupNames,
             ...groupNamesOfSelect,
@@ -1258,8 +1258,8 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
 
   functionalGroups.push({
     ...selectBaseOption,
-    name: '漏网之鱼',
-    proxies: ['默认代理', '直连', ...groupNamesOfSelect],
+    name: 'Final',
+    proxies: ['Manual', '直连', ...groupNamesOfSelect],
     icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png',
   });
 
@@ -1598,7 +1598,7 @@ const commonDnsList = [
 
 // 国内外 DNS 定义
 const chinaDNS = ['223.5.5.5#DIRECT', '119.29.29.29#DIRECT'];
-const foreignDNS = ['1.1.1.1#默认代理', 'https://dns.google/dns-query#默认代理'];
+const foreignDNS = ['1.1.1.1#Manual', 'https://dns.google/dns-query#Manual'];
 const defaultDNS = ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://1.12.12.12/dns-query#DIRECT'];
 const proxyServerDNS = ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT'];
 
@@ -2214,17 +2214,17 @@ function main(config) {
     ...functionalRules,
     `DOMAIN-SUFFIX,nano.cr18.eu.org,${
       ruleOptionsEnable.极简国内外分流模式
-        ? '默认代理'
+        ? 'Manual'
         : generatedRegionGroups.some((g) => g.name === '新加坡')
           ? '新加坡'
-          : '漏网之鱼'
+          : 'Final'
     }`,
-    `RULE-SET,speedtest,${ruleOptionsEnable.极简国内外分流模式 ? '默认代理' : '漏网之鱼'}`,
-    'RULE-SET,geolocation-!cn,默认代理',
+    `RULE-SET,speedtest,${ruleOptionsEnable.极简国内外分流模式 ? 'Manual' : 'Final'}`,
+    'RULE-SET,geolocation-!cn,Manual',
     'RULE-SET,cn_ip,直连',
     'RULE-SET,private_ip,DIRECT',
     ...functionalIpRules,
-    `MATCH,${ruleOptionsEnable.极简国内外分流模式 ? '默认代理' : '漏网之鱼'}`,
+    `MATCH,${ruleOptionsEnable.极简国内外分流模式 ? 'Manual' : 'Final'}`,
     'NETWORK,UDP,REJECT',
   ];
 
