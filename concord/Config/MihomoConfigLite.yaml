@@ -25,6 +25,7 @@ allow-lan: true
 ipv6: true
 mode: rule
 log-level: info
+bind-address: '*'
 unified-delay: true
 tcp-concurrent: true
 keep-alive-interval: 60
@@ -36,7 +37,7 @@ profile:
 
 # 国内外 DNS 定义
 chinaDNS: &chinaDNS ['223.5.5.5#DIRECT', '119.29.29.29#DIRECT']
-foreignDNS: &foreignDNS ['1.1.1.1#Manual', 'https://dns.google/dns-query#Manual']
+foreignDNS: &foreignDNS ['1.1.1.1#默认代理', 'https://dns.google/dns-query#默认代理']
 defaultDNS: &defaultDNS ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://1.12.12.12/dns-query#DIRECT']
 proxyServerDNS: &proxyServerDNS ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT']
 
@@ -347,13 +348,6 @@ rule-providers:
   Speedtest: {<<: *c, url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Speedtest/Speedtest.list}
 
 # 分流规则
-  # --- DNS 依赖（DNS 段引用，勿删）---
-  private: {type: http, behavior: domain, format: mrs, interval: 86400, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/private.mrs', path: './ruleset/private.mrs'}
-  fakeip_filter: {type: http, behavior: domain, format: mrs, interval: 86400, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/fakeip-filter.mrs', path: './ruleset/fakeip_filter.mrs'}
-  cn: {type: http, behavior: domain, format: mrs, interval: 86400, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/cn.mrs', path: './ruleset/cn.mrs'}
-  douyin: {type: http, behavior: domain, format: mrs, interval: 86400, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/douyin.mrs', path: './ruleset/douyin.mrs'}
-  googlefcm: {type: http, behavior: domain, format: mrs, interval: 86400, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/googlefcm.mrs', path: './ruleset/googlefcm.mrs'}
-
 rules:
   - RULE-SET,Lan,DIRECT
   - RULE-SET,Direct,DIRECT
