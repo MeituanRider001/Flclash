@@ -20,7 +20,7 @@ const Compatible_With_Bettbox = { ruleOptionsEnable: true };
  */
 const ruleOptionsEnable = {
   // 基础策略组
-  手动选择: true, // 是否启用手动选择策略组
+  手动选择: false, // 是否启用手动选择策略组
   自动选择: false, // 是否启用自动选择策略组
   负载均衡: false, // 是否启用负载均衡策略组
 
@@ -49,7 +49,6 @@ const ruleOptionsEnable = {
   AdBlock: false, // 广告拦截
   Streaming: true, // 流媒体合集（Bahamut/Disney/HBO/PrimeVideo）
   Instagram: true, // Instagram
-  Speedtest: true, // 测速站点
 
   // 地区策略组
   香港: true, // 香港地区策略组
@@ -253,6 +252,12 @@ const ruleProviderCommonIpcidr = {
 
 // 定义基础 Rule Providers
 const baseRuleProviders = {
+  // --- 测速站点：仅用规则集，不生成策略组 ---
+  speedtest: {
+    ...ruleProviderCommonDomain,
+    url: `${ruleSetBaseUrl}geosite/speedtest.mrs`,
+    path: './ruleset/speedtest.mrs',
+  },
   // --- 直连规则集 ---
 
   private: {
@@ -825,20 +830,7 @@ const serviceConfigs = [
     icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Instagram.png',
     rules: ['RULE-SET,instagram,Instagram'],
   },
-  {
-    name: 'Speedtest',
-    baseOption: selectBaseOption,
-    direct: true,
-    providers: {
-      speedtest: {
-        ...ruleProviderCommonDomain,
-        url: `${ruleSetBaseUrl}geosite/speedtest.mrs`,
-        path: './ruleset/speedtest.mrs',
-      },
-    },
-    icon: `${iconBaseUrl}Speedtest.svg`,
-    rules: ['RULE-SET,speedtest,Speedtest'],
-  },
+
 ];
 
 /**
@@ -2227,6 +2219,7 @@ function main(config) {
           ? '新加坡'
           : '漏网之鱼'
     }`,
+    `RULE-SET,speedtest,${ruleOptionsEnable.极简国内外分流模式 ? '默认代理' : '漏网之鱼'}`,
     'RULE-SET,geolocation-!cn,默认代理',
     'RULE-SET,cn_ip,直连',
     'RULE-SET,private_ip,DIRECT',
