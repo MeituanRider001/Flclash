@@ -273,7 +273,6 @@ function main(config) {
     'proxy-server-nameserver': ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT'],
     nameserver: ['1.1.1.1#Manual', 'https://dns.google/dns-query#Manual'],
     'nameserver-policy': {
-      '*': 'system',
       'rule-set:private': 'system',
       'rule-set:douyin': ['180.184.1.1#DIRECT', '180.184.2.2#DIRECT'],
       'rule-set:cn': ['223.5.5.5#DIRECT', '119.29.29.29#DIRECT']
