@@ -51,12 +51,12 @@ const ruleOptionsEnable = {
   Instagram: true, // Instagram
 
   // 地区策略组
-  香港: true, // 香港地区策略组
-  日本: true, // 日本地区策略组
-  美国: true, // 美国地区策略组
-  新加坡: true, // 新加坡地区策略组
-  台湾: true, // 台湾地区策略组
-  韩国: false, // 韩国地区策略组
+  HK: true, // 香港地区策略组
+  JP: true, // 日本地区策略组
+  US: true, // 美国地区策略组
+  SG: true, // 新加坡地区策略组
+  TW: true, // 台湾地区策略组
+  KR: false, // 韩国地区策略组
 
   // 以下为非分流策略配置
   极简国内外分流模式: false, // 是否启用极简国内外分流模式
@@ -81,16 +81,16 @@ const prefixRules = [
   'RULE-SET,private_ip,DIRECT,no-resolve',
 
   // 国内直连
-  'RULE-SET,geolocation-cn,直连',
-  'RULE-SET,games_cn,直连', // 已包含 steam 下载域名
-  'RULE-SET,games_download_cn,直连',
-  'RULE-SET,synology,直连',
-  'RULE-SET,nvidia_cn,直连',
-  'RULE-SET,apple_cn,直连',
-  'RULE-SET,microsoft_cn,直连',
-  'DOMAIN,fsend.cn,直连',
-  'DOMAIN,international-gfe.download.nvidia.com,直连',
-  'DOMAIN-SUFFIX,ctaiot.com,直连',
+  'RULE-SET,geolocation-cn,Direct',
+  'RULE-SET,games_cn,Direct', // 已包含 steam 下载域名
+  'RULE-SET,games_download_cn,Direct',
+  'RULE-SET,synology,Direct',
+  'RULE-SET,nvidia_cn,Direct',
+  'RULE-SET,apple_cn,Direct',
+  'RULE-SET,microsoft_cn,Direct',
+  'DOMAIN,fsend.cn,Direct',
+  'DOMAIN,international-gfe.download.nvidia.com,Direct',
+  'DOMAIN-SUFFIX,ctaiot.com,Direct',
 ];
 
 // 此处添加自定义节点，填入下方[]内（可选，留空则不生成“自建节点”策略组）
@@ -165,38 +165,38 @@ const ruleSetBaseUrl = 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta
 // 定义地区策略组
 const regionDefinitions = [
   {
-    name: '香港',
+    name: 'HK',
     flag: '🇭🇰',
     regex: /🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong/i,
     icon: `${iconBaseUrl}HongKong.svg`,
   },
   {
-    name: '日本',
+    name: 'JP',
     flag: '🇯🇵',
     regex: /🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan/i,
     icon: `${iconBaseUrl}Japan.svg`,
   },
   {
-    name: '美国',
+    name: 'US',
     flag: '🇺🇸',
     regex:
       /🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states/i,
     icon: `${iconBaseUrl}America.svg`,
   },
   {
-    name: '新加坡',
+    name: 'SG',
     flag: '🇸🇬',
     regex: /🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore/i,
     icon: `${iconBaseUrl}Singapore.svg`,
   },
   {
-    name: '台湾',
+    name: 'TW',
     flag: '🇹🇼',
     regex: /🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan/i,
     icon: `${iconBaseUrl}Taiwan.svg`,
   },
   {
-    name: '韩国',
+    name: 'KR',
     flag: '🇰🇷',
     regex: /🇰🇷|韩国|南韩|首尔|釜山|(?<![A-Za-z])(?:KR|KOR)(?![A-Za-z])|korea|seoul/i,
     icon: `${iconBaseUrl}Korea.svg`,
@@ -412,7 +412,7 @@ const serviceConfigs = [
     name: 'FCM',
     baseOption: selectBaseOption,
     direct: true,
-    defaultSelected: '直连',
+    defaultSelected: 'Direct',
     providers: {
       googlefcm: {
         ...ruleProviderCommonDomain,
@@ -458,7 +458,7 @@ const serviceConfigs = [
   {
     name: 'AI',
     baseOption: selectBaseOption,
-    defaultSelected: '美国',
+    defaultSelected: 'US',
     providers: {
       ai: {
         ...ruleProviderCommonDomain,
@@ -569,7 +569,7 @@ const serviceConfigs = [
   {
     name: 'TikTok',
     baseOption: selectBaseOption,
-    defaultSelected: '日本',
+    defaultSelected: 'JP',
     providers: {
       tiktok: {
         ...ruleProviderCommonDomain,
@@ -701,7 +701,7 @@ const serviceConfigs = [
   {
     name: 'Crypto',
     baseOption: selectBaseOption,
-    defaultSelected: '日本',
+    defaultSelected: 'JP',
     providers: {
       cryptocurrency: {
         ...ruleProviderCommonDomain,
@@ -715,7 +715,7 @@ const serviceConfigs = [
   {
     name: 'PayPal',
     baseOption: selectBaseOption,
-    defaultSelected: '美国',
+    defaultSelected: 'US',
     providers: {
       paypal: {
         ...ruleProviderCommonDomain,
@@ -729,7 +729,7 @@ const serviceConfigs = [
   {
     name: 'Patreon',
     baseOption: selectBaseOption,
-    defaultSelected: '香港',
+    defaultSelected: 'HK',
     providers: {
       patreon: {
         ...ruleProviderCommonDomain,
@@ -744,7 +744,7 @@ const serviceConfigs = [
     name: 'EHentai',
     baseOption: selectBaseOption,
     direct: true,
-    defaultSelected: '美国',
+    defaultSelected: 'US',
     providers: {
       ehentai: {
         ...ruleProviderCommonDomain,
@@ -1187,7 +1187,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
 
     const directGroup = {
       ...selectBaseOption,
-      name: '直连',
+      name: 'Direct',
       proxies: [...directProxies.map((p) => p.name)],
       icon: `${iconBaseUrl}China.svg`,
       hidden: true,
@@ -1201,7 +1201,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
         ...customGroupNames,
         ...(chainGroup ? [chainGroup.name] : []),
         ...(autoSelectGroupEnabled ? [autoSelectGroup.name] : []),
-        '直连',
+        'Direct',
       ],
       icon: `${iconBaseUrl}Global.svg`,
     };
@@ -1242,7 +1242,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
             ...baseGroupNames,
             ...groupNamesOfSelect,
             ...(addAllNodesToServiceGroupsEnabled ? allProxiesNames : []),
-            ...(svc.direct ? ['直连'] : []),
+            ...(svc.direct ? ['Direct'] : []),
           ];
 
     const selected = groupProxies.includes(svc.defaultSelected) ? svc.defaultSelected : undefined;
@@ -1259,13 +1259,13 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
   functionalGroups.push({
     ...selectBaseOption,
     name: 'Final',
-    proxies: ['Manual', '直连', ...groupNamesOfSelect],
+    proxies: ['Manual', 'Direct', ...groupNamesOfSelect],
     icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png',
   });
 
   const directGroup = {
     ...selectBaseOption,
-    name: '直连',
+    name: 'Direct',
     proxies: [...directProxies.map((p) => p.name)],
     icon: `${iconBaseUrl}China.svg`,
     hidden: hideManualSelectGroupEnabled,
@@ -2215,13 +2215,13 @@ function main(config) {
     `DOMAIN-SUFFIX,nano.cr18.eu.org,${
       ruleOptionsEnable.极简国内外分流模式
         ? 'Manual'
-        : generatedRegionGroups.some((g) => g.name === '新加坡')
-          ? '新加坡'
+        : generatedRegionGroups.some((g) => g.name === 'SG')
+          ? 'SG'
           : 'Final'
     }`,
     `RULE-SET,speedtest,${ruleOptionsEnable.极简国内外分流模式 ? 'Manual' : 'Final'}`,
     'RULE-SET,geolocation-!cn,Manual',
-    'RULE-SET,cn_ip,直连',
+    'RULE-SET,cn_ip,Direct',
     'RULE-SET,private_ip,DIRECT',
     ...functionalIpRules,
     `MATCH,${ruleOptionsEnable.极简国内外分流模式 ? 'Manual' : 'Final'}`,
