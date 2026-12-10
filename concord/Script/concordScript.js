@@ -537,7 +537,7 @@ const serviceConfigs = [
         path: './ruleset/telegram_ip.mrs',
       },
     },
-    icon: `${iconBaseUrl}Telegram.svg`,
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png',
     rules: ['RULE-SET,telegram,Telegram'],
     ipRules: ['RULE-SET,telegram_ip,Telegram'],
   },
@@ -577,7 +577,7 @@ const serviceConfigs = [
         path: './ruleset/tiktok_ip.mrs',
       },
     },
-    icon: `${iconBaseUrl}TikTok.svg`,
+    icon: 'https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/TikTok_01.png',
     rules: ['RULE-SET,tiktok,TikTok'],
     ipRules: ['RULE-SET,tiktok_ip,TikTok'],
   },
@@ -822,7 +822,7 @@ const serviceConfigs = [
         path: './ruleset/instagram.mrs',
       },
     },
-    icon: `${iconBaseUrl}Instagram.svg`,
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Instagram.png',
     rules: ['RULE-SET,instagram,Instagram'],
   },
   {
@@ -1268,7 +1268,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
     ...selectBaseOption,
     name: '漏网之鱼',
     proxies: ['默认代理', '直连', ...groupNamesOfSelect],
-    icon: `${iconBaseUrl}Stack.svg`,
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png',
   });
 
   const directGroup = {
@@ -2270,7 +2270,6 @@ function main(config) {
 
   newConfig['proxies'] = [...mappedProxies, ...customProxies, ...directProxies];
   newConfig['proxy-groups'] = [
-    globalGroup,
     ...functionalGroups,
     ...(customGroup ? [customGroup] : []),
     ...(chainGroup ? [chainGroup] : []),
