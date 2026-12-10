@@ -243,6 +243,13 @@ const ruleProviderCommonDomain = {
   interval: 86400,
   behavior: 'domain',
 };
+const ruleProviderCommonClassical = {
+  type: 'http',
+  behavior: 'classical',
+  format: 'text',
+  interval: 86400,
+};
+
 const ruleProviderCommonIpcidr = {
   type: 'http',
   format: 'mrs',
@@ -656,9 +663,9 @@ const serviceConfigs = [
     direct: true,
     providers: {
       emby: {
-        ...ruleProviderCommonDomain,
-        url: `${ruleSetBaseUrl}geosite/category-emby.mrs`,
-        path: './ruleset/emby.mrs',
+        ...ruleProviderCommonClassical,
+        url: 'https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Emby.list',
+        path: './ruleset/emby.list',
       },
     },
     icon: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/color/emby.png',
