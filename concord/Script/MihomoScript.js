@@ -227,6 +227,7 @@ function main(config) {
   config['ipv6'] = true;
   config['mode'] = 'rule';
   config['log-level'] = 'info';
+  config['bind-address'] = '*';
   config['unified-delay'] = true;
   config['tcp-concurrent'] = true;
   config['keep-alive-interval'] = 60;
@@ -235,14 +236,6 @@ function main(config) {
   config['profile'] = {
     'store-selected': true,
     'store-fake-ip': true
-  };
-
-  config['geo-auto-update'] = true;
-  config['geo-update-interval'] = 24;
-  config['geox-url'] = {
-    geosite: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat",
-    mmdb: "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb",
-    asn: "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb"
   };
 
   // 2. 节点预处理：清洗垃圾节点与自动补齐国旗
@@ -264,9 +257,40 @@ function main(config) {
   }
 
   // 3. 构建 DNS、Hosts 并按需改写节点 server（规避本地回环超时）
-  const { dns, hosts, mappedProxies } = buildDnsAndHostsConfig(config, processedProxies);
-  config['dns'] = dns;
-  config['hosts'] = hosts;
+  const { mappedProxies } = buildDnsAndHostsConfig(config, processedProxies);
+
+  config['dns'] = {
+    enable: true,
+    ipv6: true,
+    'use-hosts': true,
+    'cache-algorithm': 'arc',
+    'use-system-hosts': true,
+    'enhanced-mode': 'fake-ip',
+    'fake-ip-range': '198.18.0.1/15',
+    'fake-ip-range6': '2001:2::1/48',
+    'fake-ip-filter': ['rule-set:private', 'rule-set:fakeip_filter', 'rule-set:cn', 'rule-set:googlefcm'],
+    'default-nameserver': ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://1.12.12.12/dns-query#DIRECT'],
+    'proxy-server-nameserver': ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT'],
+    nameserver: ['1.1.1.1#Manual', 'https://dns.google/dns-query#Manual'],
+    'nameserver-policy': {
+      '*': 'system',
+      'rule-set:private': 'system',
+      'rule-set:douyin': ['180.184.1.1#DIRECT', '180.184.2.2#DIRECT'],
+      'rule-set:cn': ['223.5.5.5#DIRECT', '119.29.29.29#DIRECT']
+    },
+    'direct-nameserver': ['223.5.5.5#DIRECT', '119.29.29.29#DIRECT'],
+    'direct-nameserver-follow-policy': true
+  };
+
+  config['hosts'] = {
+    'doh.pub': ['1.12.12.12', '120.53.53.53'],
+    'dns.google': ['8.8.8.8', '8.8.4.4'],
+    'services.googleapis.cn': 'services.googleapis.com',
+    '+.mcdn.bilivideo.com': ['0.0.0.0'],
+    '+.mcdn.bilivideo.cn': ['0.0.0.0'],
+    '+.edge.mountaintoys.cn': ['0.0.0.0'],
+    '+.h2.smtcdns.net': ['0.0.0.0']
+  };
   config['proxies'] = mappedProxies;
 
   config['ntp'] = {
@@ -274,12 +298,12 @@ function main(config) {
     'write-to-system': false,
     server: 'ntp.aliyun.com',
     port: 123,
-    interval: 60
+    interval: 360
   };
 
   config['tun'] = {
     enable: true,
-    stack: 'mips',
+    'congestion-controller': 'bbr',
     'auto-route': true,
     'strict-route': true,
     'auto-detect-interface': true,
@@ -531,8 +555,15 @@ function main(config) {
 
   // 5. 规则集定义
   const cProvider = { type: 'http', behavior: 'classical', format: 'text', interval: 86400 };
+  const domainMrs = { type: 'http', behavior: 'domain', format: 'mrs', interval: 86400 };
 
   config['rule-providers'] = {
+    // DNS 依赖（DNS 段引用，勿删）
+    private: { ...domainMrs, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/private.mrs', path: './ruleset/private.mrs' },
+    fakeip_filter: { ...domainMrs, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/fakeip-filter.mrs', path: './ruleset/fakeip_filter.mrs' },
+    cn: { ...domainMrs, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/cn.mrs', path: './ruleset/cn.mrs' },
+    douyin: { ...domainMrs, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/douyin.mrs', path: './ruleset/douyin.mrs' },
+    googlefcm: { ...domainMrs, url: 'https://cdn.jsdmirror.com/gh/appshubcc/bett-rules@meta/geo/geosite/googlefcm.mrs', path: './ruleset/googlefcm.mrs' },
     Direct: { ...cProvider, url: 'https://github.com/Repcz/Tool/raw/X/mihomo/Rules/Direct.list' },
     Lan: { ...cProvider, url: 'https://github.com/Repcz/Tool/raw/X/mihomo/Rules/Lan.list' },
     Reject: { ...cProvider, url: 'https://github.com/Repcz/Tool/raw/X/mihomo/Rules/Reject.list' },
