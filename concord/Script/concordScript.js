@@ -39,7 +39,6 @@ const ruleOptionsEnable = {
   Reddit: true, // Reddit论坛
   Meta: true, // Meta服务
   Line: true, // Line通讯软件
-  Netflix: true, // Netflix视频平台
   Emby: true, // Emby媒体服务
   PikPak: true, // PikPak网盘服务
   Spotify: true, // Spotify音乐服务
