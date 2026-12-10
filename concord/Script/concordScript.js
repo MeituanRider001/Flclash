@@ -21,32 +21,32 @@ const Compatible_With_Bettbox = { ruleOptionsEnable: true };
 const ruleOptionsEnable = {
   // 基础策略组
   手动选择: true, // 是否启用手动选择策略组
-  自动选择: true, // 是否启用自动选择策略组
-  负载均衡: true, // 是否启用负载均衡策略组
+  自动选择: false, // 是否启用自动选择策略组
+  负载均衡: false, // 是否启用负载均衡策略组
 
   // 以下为分流策略配置
-  FCM: true, // GoogleFCM服务
+  FCM: false, // GoogleFCM服务
   YouTube: true, // YouTube视频平台
   Google: true, // Google服务
   AI: true, // 国外AI服务
   GitHub: true, // GitHub代码托管平台
-  Microsoft: true, // Microsoft服务
-  Apple: true, // Apple服务
+  Microsoft: false, // Microsoft服务
+  Apple: false, // Apple服务
   Telegram: true, // Telegram通讯软件
-  Steam: true, // Steam游戏平台
+  Steam: false, // Steam游戏平台
   TikTok: true, // TikTok视频平台
   Twitter: true, // Twitter社交平台
-  Reddit: true, // Reddit论坛
-  Meta: true, // Meta服务
-  Line: true, // Line通讯软件
+  Reddit: false, // Reddit论坛
+  Meta: false, // Meta服务
+  Line: false, // Line通讯软件
   Emby: true, // Emby媒体服务
-  PikPak: true, // PikPak网盘服务
+  PikPak: false, // PikPak网盘服务
   Spotify: true, // Spotify音乐服务
-  Crypto: true, // 加密货币相关服务
-  PayPal: true, // PayPal支付服务
-  Patreon: true, // Patreon创作者赞助平台
-  EHentai: true, // E-Hentai网站
-  AdBlock: true, // 广告拦截
+  Crypto: false, // 加密货币相关服务
+  PayPal: false, // PayPal支付服务
+  Patreon: false, // Patreon创作者赞助平台
+  EHentai: false, // E-Hentai网站
+  AdBlock: false, // 广告拦截
   Streaming: true, // 流媒体合集（Bahamut/Disney/HBO/PrimeVideo）
   Instagram: true, // Instagram
   Speedtest: true, // 测速站点
