@@ -1075,17 +1075,25 @@ function buildRegionGroups(filteredProxies, customProxies) {
           name: region.name,
           'include-all': true,
           filter,
+          'exclude-type': 'DIRECT|REJECT|REMATCH',
           hidden: hideManual,
           icon: region.icon,
           proxies: [autoName],
         });
-        groups.push({ ...urlTestBaseOption, name: autoName, 'include-all': true, filter });
+        groups.push({
+          ...urlTestBaseOption,
+          name: autoName,
+          'include-all': true,
+          filter,
+          'exclude-type': 'DIRECT|REJECT|REMATCH',
+        });
       } else {
         groups.push({
           ...selectBaseOption,
           name: region.name,
           'include-all': true,
           filter,
+          'exclude-type': 'DIRECT|REJECT|REMATCH',
           hidden: hideManual,
           icon: region.icon,
         });
@@ -1098,6 +1106,7 @@ function buildRegionGroups(filteredProxies, customProxies) {
       name: 'Other',
       'include-all': true,
       'exclude-filter': `(?i)(${union})`,
+      'exclude-type': 'DIRECT|REJECT|REMATCH',
       hidden: hideManual,
       icon: `${iconBaseUrl}WorldMap.svg`,
     });
