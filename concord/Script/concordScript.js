@@ -20,9 +20,9 @@ const Compatible_With_Bettbox = { ruleOptionsEnable: true };
  */
 const ruleOptionsEnable = {
   // 基础策略组
-  手动选择: false, // 是否启用手动选择策略组
-  自动选择: false, // 是否启用自动选择策略组
-  负载均衡: false, // 是否启用负载均衡策略组
+  Select: false, // 是否启用手动选择策略组
+  Auto: false, // 是否启用自动选择策略组
+  LoadBalance: false, // 是否启用负载均衡策略组
 
   // 以下为分流策略配置
   FCM: false, // GoogleFCM服务
@@ -386,19 +386,19 @@ const loadBalanceBaseOption = {
 // 定义基础策略组
 const baseGroups = [
   {
-    name: '手动选择',
+    name: 'Select',
     baseOption: selectBaseOption,
     includeAll: true,
     icon: `${iconBaseUrl}Static.svg`,
   },
   {
-    name: '自动选择',
+    name: 'Auto',
     baseOption: urlTestBaseOption,
     includeAll: true,
     icon: `${iconBaseUrl}Auto.svg`,
   },
   {
-    name: '负载均衡',
+    name: 'LoadBalance',
     baseOption: loadBalanceBaseOption,
     includeAll: true,
     icon: `${iconBaseUrl}RoundRobin.svg`,
@@ -1237,20 +1237,20 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
       : null;
 
   if (minimalModeEnabled) {
-    const autoSelectGroupEnabled = ruleOptionsEnable.自动选择;
+    const autoSelectGroupEnabled = ruleOptionsEnable.Auto;
 
     const finalRuleProviders = { ...baseRuleProviders };
 
     const defaultGroup = {
       ...selectBaseOption,
       name: 'Manual',
-      proxies: [...allProxiesNames, ...(autoSelectGroupEnabled ? ['自动选择'] : [])],
+      proxies: [...allProxiesNames, ...(autoSelectGroupEnabled ? ['Auto'] : [])],
       icon: `${iconBaseUrl}Proxy.svg`,
     };
 
     const autoSelectGroup = {
       ...urlTestBaseOption,
-      name: '自动选择',
+      name: 'Auto',
       proxies: allProxiesNames,
       hidden: true,
     };
