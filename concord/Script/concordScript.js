@@ -1024,7 +1024,7 @@ function createRegionGroup(name, icon, proxies) {
   const hideManualSelectGroupEnabled = ruleOptionsEnable.隐藏地区手动选择组;
 
   if (generateRegionAutoSelectEnabled) {
-    const urlTestName = `${name}-自动选择`;
+    const urlTestName = `${name}-Auto`;
     return [
       {
         ...selectBaseOption,
@@ -1069,7 +1069,7 @@ function buildRegionGroups(filteredProxies, customProxies) {
     for (const region of enabledRegions) {
       const filter = `(?i)${region.regex.source}`;
       if (ruleOptionsEnable.生成地区自动选择组) {
-        const autoName = `${region.name}-自动选择`;
+        const autoName = `${region.name}-Auto`;
         groups.push({
           ...selectBaseOption,
           name: region.name,
