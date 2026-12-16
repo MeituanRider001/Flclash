@@ -1023,7 +1023,7 @@ function createRegionGroup(name, icon, proxies) {
   const generateRegionAutoSelectEnabled = ruleOptionsEnable.生成地区自动选择组;
   const hideManualSelectGroupEnabled = ruleOptionsEnable.隐藏地区手动选择组;
 
-  if (generateRegionAutoSelectEnabled) {
+  if (generateRegionAutoSelectEnabled && name !== 'Other') {
     const urlTestName = `${name}-Auto`;
     return [
       {

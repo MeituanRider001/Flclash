@@ -1041,7 +1041,7 @@ function createRegionGroup(name, icon, proxies) {
   const extraGroups = [];
   const groupProxies = [...proxies];
 
-  if (generateRegionAutoSelectEnabled) {
+  if (generateRegionAutoSelectEnabled && name !== 'Other') {
     const urlTestName = `${name}-Auto`;
     groupProxies.push(urlTestName);
     extraGroups.push({
