@@ -21,7 +21,7 @@ const Compatible_With_Bettbox = { ruleOptionsEnable: true };
 const ruleOptionsEnable = {
   // 基础策略组
   Select: true, // 是否启用手动选择策略组
-  Auto: true, // 是否启用自动选择策略组
+  Auto: false, // 是否启用自动选择策略组
   LoadBalance: false, // 是否启用负载均衡策略组
 
   // 以下为分流策略配置
