@@ -20,8 +20,8 @@ const Compatible_With_Bettbox = { ruleOptionsEnable: true };
  */
 const ruleOptionsEnable = {
   // 基础策略组
-  Select: false, // 是否启用手动选择策略组
-  Auto: false, // 是否启用自动选择策略组
+  Select: true, // 是否启用手动选择策略组
+  Auto: true, // 是否启用自动选择策略组
   LoadBalance: false, // 是否启用负载均衡策略组
 
   // 以下为分流策略配置
@@ -1317,13 +1317,15 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
             ...(svc.direct ? ['Direct'] : []),
           ];
 
-    const selected = groupProxies.includes(svc.defaultSelected) ? svc.defaultSelected : undefined;
+    const selected = groupProxies?.includes(svc.defaultSelected) ? svc.defaultSelected : undefined;
 
     functionalGroups.push({
       ...svc.baseOption,
       name: svc.name,
       ...(svc.icon && { icon: svc.icon }),
-      ...(groupProxies === undefined ? { 'include-all': true } : { proxies: groupProxies }),
+      ...(groupProxies === undefined
+        ? { 'include-all': true, 'exclude-type': 'DIRECT|REJECT|REMATCH' }
+        : { proxies: groupProxies }),
       ...(selected !== undefined && { 'default-selected': selected }),
     });
   }
