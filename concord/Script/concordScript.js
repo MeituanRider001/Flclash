@@ -2337,10 +2337,14 @@ function main(config) {
 
   newConfig['proxies'] = [...mappedProxies, ...customProxies, ...directProxies];
   if (providerMode) newConfig['proxy-providers'] = config['proxy-providers'];
-  // 基础组（Select / Auto / LoadBalance）下移到 Direct 之后
-  const baseGroupOrder = baseGroups.map((g) => g.name);
-  const baseGroupObjs = functionalGroups.filter((g) => baseGroupOrder.includes(g.name));
-  const otherFunctionalGroups = functionalGroups.filter((g) => !baseGroupOrder.includes(g.name));
+  // Manual 与基础组（Select / Auto / LoadBalance）下移到 Direct 之后
+  const lateGroupOrder = ['Manual', ...baseGroups.map((g) => g.name)];
+  const baseGroupObjs = lateGroupOrder
+    .map((name) => functionalGroups.find((g) => g.name === name))
+    .filter(Boolean);
+  const otherFunctionalGroups = functionalGroups.filter(
+    (g) => !lateGroupOrder.includes(g.name),
+  );
 
   newConfig['proxy-groups'] = [
     ...otherFunctionalGroups,
