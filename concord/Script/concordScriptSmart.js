@@ -1253,7 +1253,9 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
   const { customProxyNames = [], customGroup = null } = customizeInfo || {};
   const filteredProxyNames = filteredProxies.map((p) => p.name);
   const allProxiesNames = [...filteredProxyNames, ...customProxyNames];
-  const groupNamesOfSelect = generatedRegionGroups.filter((g) => g.type === 'select').map((g) => g.name);
+  const groupNamesOfSelect = generatedRegionGroups
+    .filter((g) => g.type === 'select' || g.type === 'smart')
+    .map((g) => g.name);
   const baseGroupNames = baseGroups.filter((g) => ruleOptionsEnable[g.name]).map((g) => g.name);
   const customGroupNames = customGroup ? [customGroup.name] : [];
 
