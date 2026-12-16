@@ -373,16 +373,15 @@ const urlTestBaseOption = {
 };
 
 // load-balance策略组通用配置
-// Smart 策略组：自动测速择优，可见
+// Smart 策略组：Concord 原生 type: smart（url-test + 近期流量记忆 + 失败惩罚）
 const smartBaseOption = {
   ...groupBaseOption,
-  type: 'url-test',
+  type: 'smart',
   interval: 300,
-  lazy: true,
-  tolerance: 50,
-  'exclude-type': 'DIRECT',
-  icon: `${iconBaseUrl}Auto.svg`,
+  tolerance: 20,
+  'max-failed-times': 3,
   hidden: false,
+  icon: `${iconBaseUrl}Auto.svg`,
 };
 
 const loadBalanceBaseOption = {
