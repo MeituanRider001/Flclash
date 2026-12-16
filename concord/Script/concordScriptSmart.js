@@ -61,6 +61,7 @@ const ruleOptionsEnable = {
   // 以下为非分流策略配置
   极简国内外分流模式: false, // 是否启用极简国内外分流模式
   生成地区自动选择组: false, // 是否生成地区自动选择策略组
+  生成地区Smart选择组: true, // 是否生成地区 Smart 选择组（HK-Smart / JP-Smart 等）
   隐藏地区手动选择组: false, // 是否隐藏地区手动选择策略组
   生成高低倍率组: false, // 是否生成低倍率/高倍率策略组
   生成家宽节点组: false, // 是否生成家宽（住宅/原生 IP）节点策略组
@@ -372,6 +373,18 @@ const urlTestBaseOption = {
 };
 
 // load-balance策略组通用配置
+// Smart 策略组：自动测速择优，可见
+const smartBaseOption = {
+  ...groupBaseOption,
+  type: 'url-test',
+  interval: 300,
+  lazy: true,
+  tolerance: 50,
+  'exclude-type': 'DIRECT',
+  icon: `${iconBaseUrl}Auto.svg`,
+  hidden: false,
+};
+
 const loadBalanceBaseOption = {
   ...groupBaseOption,
   type: 'load-balance',
@@ -1019,35 +1032,45 @@ function filterAndNormalizeProxies(config) {
 /**
  * 构建地区策略组，可附带自动选择组
  */
+const SMART_REGION_NAMES = ['HK', 'JP', 'US', 'SG', 'TW'];
+
 function createRegionGroup(name, icon, proxies) {
   const generateRegionAutoSelectEnabled = ruleOptionsEnable.生成地区自动选择组;
+  const generateRegionSmartEnabled = ruleOptionsEnable.生成地区Smart选择组;
   const hideManualSelectGroupEnabled = ruleOptionsEnable.隐藏地区手动选择组;
+
+  const extraGroups = [];
+  const groupProxies = [...proxies];
 
   if (generateRegionAutoSelectEnabled) {
     const urlTestName = `${name}-Auto`;
-    return [
-      {
-        ...selectBaseOption,
-        name,
-        icon,
-        proxies: [...proxies, urlTestName],
-        hidden: hideManualSelectGroupEnabled,
-      },
-      {
-        ...urlTestBaseOption,
-        name: urlTestName,
-        proxies,
-      },
-    ];
+    groupProxies.push(urlTestName);
+    extraGroups.push({
+      ...urlTestBaseOption,
+      name: urlTestName,
+      proxies,
+    });
   }
+
+  if (generateRegionSmartEnabled && SMART_REGION_NAMES.includes(name)) {
+    const smartName = `${name}-Smart`;
+    groupProxies.push(smartName);
+    extraGroups.push({
+      ...smartBaseOption,
+      name: smartName,
+      proxies,
+    });
+  }
+
   return [
     {
       ...selectBaseOption,
       name,
       icon,
-      proxies,
+      proxies: groupProxies,
       hidden: hideManualSelectGroupEnabled,
     },
+    ...extraGroups,
   ];
 }
 
@@ -1068,36 +1091,45 @@ function buildRegionGroups(filteredProxies, customProxies) {
 
     for (const region of enabledRegions) {
       const filter = `(?i)${region.regex.source}`;
+      const extraGroups = [];
+      const groupProxies = [];
+      const excludeType = 'DIRECT|REJECT|REMATCH';
+
       if (ruleOptionsEnable.生成地区自动选择组) {
         const autoName = `${region.name}-Auto`;
-        groups.push({
-          ...selectBaseOption,
-          name: region.name,
-          'include-all': true,
-          filter,
-          'exclude-type': 'DIRECT|REJECT|REMATCH',
-          hidden: hideManual,
-          icon: region.icon,
-          proxies: [autoName],
-        });
-        groups.push({
+        groupProxies.push(autoName);
+        extraGroups.push({
           ...urlTestBaseOption,
           name: autoName,
           'include-all': true,
           filter,
-          'exclude-type': 'DIRECT|REJECT|REMATCH',
-        });
-      } else {
-        groups.push({
-          ...selectBaseOption,
-          name: region.name,
-          'include-all': true,
-          filter,
-          'exclude-type': 'DIRECT|REJECT|REMATCH',
-          hidden: hideManual,
-          icon: region.icon,
+          'exclude-type': excludeType,
         });
       }
+
+      if (ruleOptionsEnable.生成地区Smart选择组 && SMART_REGION_NAMES.includes(region.name)) {
+        const smartName = `${region.name}-Smart`;
+        groupProxies.push(smartName);
+        extraGroups.push({
+          ...smartBaseOption,
+          name: smartName,
+          'include-all': true,
+          filter,
+          'exclude-type': excludeType,
+        });
+      }
+
+      groups.push({
+        ...selectBaseOption,
+        name: region.name,
+        'include-all': true,
+        filter,
+        'exclude-type': excludeType,
+        hidden: hideManual,
+        icon: region.icon,
+        ...(groupProxies.length > 0 ? { proxies: groupProxies } : {}),
+      });
+      groups.push(...extraGroups);
     }
 
     const union = enabledRegions.map((r) => r.regex.source).join('|');
