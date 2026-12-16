@@ -2337,8 +2337,8 @@ function main(config) {
 
   newConfig['proxies'] = [...mappedProxies, ...customProxies, ...directProxies];
   if (providerMode) newConfig['proxy-providers'] = config['proxy-providers'];
-  // Manual 与基础组（Select / Auto / LoadBalance）下移到 Direct 之后
-  const lateGroupOrder = ['Manual', ...baseGroups.map((g) => g.name)];
+  // 基础组（Select / Auto / LoadBalance）下移到 Direct 之后
+  const lateGroupOrder = baseGroups.map((g) => g.name);
   const baseGroupObjs = lateGroupOrder
     .map((name) => functionalGroups.find((g) => g.name === name))
     .filter(Boolean);
