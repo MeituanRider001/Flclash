@@ -1048,6 +1048,7 @@ function createRegionGroup(name, icon, proxies) {
       ...urlTestBaseOption,
       name: urlTestName,
       proxies,
+      hidden: false,
     });
   }
 
@@ -1103,6 +1104,7 @@ function buildRegionGroups(filteredProxies, customProxies) {
           'include-all': true,
           filter,
           'exclude-type': excludeType,
+          hidden: false,
         });
       }
 
