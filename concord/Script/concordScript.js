@@ -2337,7 +2337,7 @@ function main(config) {
 
   newConfig['proxies'] = [...mappedProxies, ...customProxies, ...directProxies];
   if (providerMode) newConfig['proxy-providers'] = config['proxy-providers'];
-  // 基础组（Select / Auto / LoadBalance）下移到 Direct 之后
+  // 基础组（Select / Auto / LoadBalance）排在 Direct 之前
   const lateGroupOrder = baseGroups.map((g) => g.name);
   const baseGroupObjs = lateGroupOrder
     .map((name) => functionalGroups.find((g) => g.name === name))
@@ -2350,8 +2350,8 @@ function main(config) {
     ...otherFunctionalGroups,
     ...(customGroup ? [customGroup] : []),
     ...(chainGroup ? [chainGroup] : []),
-    directGroup,
     ...baseGroupObjs,
+    directGroup,
     ...generatedRegionGroups,
   ];
   newConfig['rule-providers'] = finalRuleProviders;
