@@ -2337,11 +2337,17 @@ function main(config) {
 
   newConfig['proxies'] = [...mappedProxies, ...customProxies, ...directProxies];
   if (providerMode) newConfig['proxy-providers'] = config['proxy-providers'];
+  // 基础组（Select / Auto / LoadBalance）下移到 Direct 之后
+  const baseGroupOrder = baseGroups.map((g) => g.name);
+  const baseGroupObjs = functionalGroups.filter((g) => baseGroupOrder.includes(g.name));
+  const otherFunctionalGroups = functionalGroups.filter((g) => !baseGroupOrder.includes(g.name));
+
   newConfig['proxy-groups'] = [
-    ...functionalGroups,
+    ...otherFunctionalGroups,
     ...(customGroup ? [customGroup] : []),
     ...(chainGroup ? [chainGroup] : []),
     directGroup,
+    ...baseGroupObjs,
     ...generatedRegionGroups,
   ];
   newConfig['rule-providers'] = finalRuleProviders;
