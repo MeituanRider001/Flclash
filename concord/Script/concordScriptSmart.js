@@ -2387,7 +2387,10 @@ function main(config) {
     ...(chainGroup ? [chainGroup] : []),
     ...baseGroupObjs,
     directGroup,
-    ...generatedRegionGroups,
+    // 地区组排序：先 5 国手动组（含 Other），再 Smart，最后 Auto
+    ...generatedRegionGroups.filter((g) => g.type === 'select'),
+    ...generatedRegionGroups.filter((g) => g.type === 'smart'),
+    ...generatedRegionGroups.filter((g) => g.type !== 'select' && g.type !== 'smart'),
   ];
   newConfig['rule-providers'] = finalRuleProviders;
 
