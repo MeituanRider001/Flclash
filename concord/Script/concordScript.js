@@ -2292,7 +2292,7 @@ function main(config) {
           : 'Final'
     }`,
     `RULE-SET,speedtest,${ruleOptionsEnable.极简国内外分流模式 ? 'Manual' : 'Final'}`,
-    'RULE-SET,geolocation-!cn,Manual',
+    `RULE-SET,geolocation-!cn,${ruleOptionsEnable.极简国内外分流模式 ? 'Manual' : 'Final'}` ,
     'RULE-SET,cn_ip,Direct',
     'RULE-SET,private_ip,DIRECT',
     ...functionalIpRules,
